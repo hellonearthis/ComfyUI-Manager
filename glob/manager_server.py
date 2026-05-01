@@ -1953,8 +1953,10 @@ async def default_cache_update():
             logging.info("[ComfyUI-Manager] The private comfyregistry is not yet supported in `network_mode=private`.")
         else:
             # load at least once
-            await core.unified_manager.reload('remote', dont_wait=False)
-            await core.unified_manager.get_custom_nodes(channel_url, 'remote')
+            # Use 'cache' mode instead of 'remote' to avoid forced full sync on every startup.
+            # get_cnr_data will still refresh if the cache is expired.
+            await core.unified_manager.reload('cache', dont_wait=False)
+            await core.unified_manager.get_custom_nodes(channel_url, 'cache')
 
     logging.info("[ComfyUI-Manager] All startup tasks have been completed.")
 
